@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蒜头的个人说明书</title>
+<meta name="description" content="我是蒜头。做产品，琢磨游戏，偶尔研究腹语。这里写着我在不同场景里的习惯，和我还在琢磨的小事。">
+<meta name="theme-color" content="#faf9f4"><link rel="icon" href="./garlic.svg"><link rel="stylesheet" href="./screen.css">
+<script defer src="./stories.js"></script><script defer src="./site.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img width="42" height="42" src="./garlic.svg" alt="">蒜头的观察手记</a>
+<nav aria-label="主导航"><a href="#top" aria-current="location">关于我</a><a href="#guide">相处指南</a><a href="#notes">探索手记</a></nav>
+<button class="share" id="share"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10.5 6-4m-6 7 6 4"/></svg>分享</button>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="hi">
+<div class="hello">
+<div class="kicker"><i></i> 个人说明书 <b>/</b> ENTP</div>
+<h1 id="hi">你好，我是<span>蒜头<svg viewBox="0 0 190 20" preserveAspectRatio="none"><path d="M4 15Q100 -1 184 8Q93 8 30 18"/></svg></span>。</h1>
+<p>做产品，琢磨游戏，偶尔研究腹语。<br>最喜欢的一刻，是两件看似无关的事突然有了联系。</p>
+<div class="actions"><a class="primary" href="#guide">翻开相处指南 <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+<button id="random"><svg viewBox="0 0 24 24"><g transform="rotate(-13 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3.2" d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></g></svg>随机读一篇</button></div>
+</div>
+<img class="heroArt" alt="穿紫色外套的我用放大镜观察笔记本里的小蒜头" width="1448" height="1086" fetchpriority="high" src="./hero.webp">
+</section>
+<section id="guide" aria-labelledby="guide-title" class="block">
+<div class="sectionHead"><div><span class="chapter">01 / FIELD GUIDE</span><h2 id="guide-title">不同场景里的我</h2></div><p>选个场景，看看我们可以怎么相处。</p></div>
+<div class="guidebody"><div id="tabs" role="tablist" aria-label="相处场景"></div>
+<article id="page" role="tabpanel" tabindex="0" aria-live="polite"></article></div>
+</section>
+<section id="notes" class="block" aria-labelledby="notes-title">
+<div class="sectionHead"><div><span class="chapter">02 / NOTEBOOK</span><h2 id="notes-title">探索手记</h2></div><p>有些问题，想过一遍就舍不得扔了。</p></div>
+<div id="list"></div>
+</section>
+<noscript>打开 JavaScript 即可切换相处场景和阅读手记。</noscript>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img width="36" height="36" alt="" src="./garlic.svg">蒜头的观察手记</a><span>以后改主意了，我再回来改这页。</span><a href="#top">回到顶部 ↑</a></footer>
+<dialog id="reader" aria-labelledby="storytitle"><div class="readertop"><span id="tag"></span><div><button id="copyNote">复制链接</button><button aria-label="关闭手记" id="close">×</button></div></div><article id="story"></article><button id="next">下一篇 →</button></dialog>
+<div id="feedback" role="status"></div>
+</body></html>
