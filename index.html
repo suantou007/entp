@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>蒜头的自我研究档案</title>
-<meta name="description" content="我是蒜头。我用问卷、访谈提纲和亲手做过的项目，记录我对自己感兴趣的问题。按课题或日期查阅文档。">
-<meta name="theme-color" content="#faf9f4"><link rel="icon" href="./garlic.svg"><link rel="stylesheet" href="./screen.css?v=archive1">
-<script defer src="./stories.js?v=archive1"></script><script defer src="./site.js?v=archive1"></script>
+<meta name="description" content="蒜头的个人探索原文目录，按课题、时间或场景查阅飞书和 GitHub 原件。">
+<meta name="theme-color" content="#faf9f4"><link rel="icon" href="./garlic.svg"><link rel="stylesheet" href="./screen.css?v=sources2">
+<script defer src="./stories.js?v=sources2"></script><script defer src="./site.js?v=sources2"></script>
 </head>
 <body id="top">
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img width="40" height="40" src="./garlic.svg" alt="">蒜头的观察手记</a>
-<nav aria-label="主导航"><a href="#top">课题目录</a><a href="#notes">全部文档</a><a href="#guide">相处指南</a></nav>
+<nav aria-label="主导航"><a href="#top">课题目录</a><a href="#notes">时间线</a><a href="#guide">场景索引</a></nav>
 <button class="share" id="share" aria-label="复制当前页链接"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10.5 6-4m-6 7 6 4"/></svg>分享</button>
 </div></header>
 <main class="wrap">
@@ -19,7 +19,7 @@
 <div class="hello">
 <div class="kicker"><i></i> 个人探索 <b>/</b> FIELD NOTES</div>
 <h1 id="hi">自我<span>研究档案<svg viewBox="0 0 190 20" preserveAspectRatio="none"><path d="M4 15Q100 -1 184 8Q93 8 30 18"/></svg></span></h1>
-<p>我是蒜头。每次对自己有点好奇，我就找件事试试。<br>这里留着我问过的问题、做过的尝试和后来的想法。</p>
+
 <div class="stats" id="stats"></div>
 </div>
 <img class="heroArt" alt="穿紫色外套的蒜头在研究笔记本里发芽的大蒜" width="1448" height="1086" fetchpriority="high" src="./hero.webp">
@@ -27,24 +27,15 @@
 </section>
 <section id="library" aria-labelledby="listTitle">
 <div class="tools"><h2 id="listTitle">课题目录</h2>
-<div class="filters"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></svg><input id="search" type="search" placeholder="搜索课题或正文" aria-label="搜索课题或正文"></label>
-<select id="stage" aria-label="按课题进展筛选"></select><select id="sort" aria-label="按记录日期排序"><option value="desc">最近记录优先</option><option value="asc">最早记录优先</option></select></div>
+<div class="filters"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></svg><input id="search" type="search" placeholder="搜索课题、标题或章节" aria-label="搜索课题、标题或章节"></label>
+<select id="access" aria-label="按阅读权限筛选"><option value="">全部权限</option><option value="open">公开可读</option><option value="private">需仓库权限</option></select>
+<select id="sort" aria-label="排列顺序"><option value="catalog">目录顺序</option><option value="desc">从新到旧</option><option value="asc">从旧到新</option></select></div>
 </div>
 <div id="result" role="status"></div>
 <div id="list"></div>
-<noscript>请启用 JavaScript 查看课题与文档。</noscript>
-</section>
-<section hidden id="guide" aria-labelledby="guide-title" class="block">
-<div class="sectionHead"><div><span class="chapter">相处指南</span><h2 id="guide-title">不同场景里的我</h2></div><p>做 AI 产品，断断续续地做游戏。<br>学过五种乐器，水平很稳定，都在 0.1 级。</p></div>
-<div class="guidebody"><div id="tabs" role="tablist" aria-label="相处场景"></div>
-<article id="page" role="tabpanel" tabindex="0" aria-live="polite"></article></div>
-</section>
-
-<section id="reader" hidden aria-labelledby="storytitle">
-<div class="docbar"><a id="back" href="#top">← 课题目录</a><div><button id="save">下载文档</button><button id="copyNote">复制链接</button></div></div>
-<article id="story"></article><div id="related"></div>
+<noscript>请启用 JavaScript 查看原文目录。</noscript>
 </section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><img width="34" height="34" alt="" src="./garlic.svg">蒜头的观察手记</a><span>按原始记录日期整理 · 公开选编</span><a href="#top" id="up">回到顶部 ↑</a></footer>
+<footer class="wrap"><a class="brand" href="#top"><img width="34" height="34" alt="" src="./garlic.svg">蒜头的观察手记</a><span>飞书章节可公开阅读 · GitHub 原件需仓库权限</span><a href="#top" id="up">回到顶部 ↑</a></footer>
 <div id="feedback" role="status"></div>
 </body></html>

@@ -1,20 +1,14 @@
 # 蒜头的自我研究档案
 
-[课题目录](https://suantou007.github.io/entp/) · [全部文档](https://suantou007.github.io/entp/#notes) · [相处指南](https://suantou007.github.io/entp/#guide)
+[课题目录](https://suantou007.github.io/entp/) · [时间线](https://suantou007.github.io/entp/#notes) · [场景索引](https://suantou007.github.io/entp/#guide)
 
-每个课题列出做过的事、进展、最近记录日期和公开文档。可按进展筛选课题，按日期查看全部文档，搜索正文，或下载单篇 Markdown。所有内容静态托管在 GitHub Pages，查询只在浏览器内进行。
+目录直接链接到飞书章节和 GitHub 私有仓库原件。飞书章节可在同一篇原文内上下滚动，GitHub 文件需要登录有权访问仓库的账号。公开目录中的标题、文件名、日期和原件地址对所有访客可见。索引不调整来源的访问权限。
 
-## 维护课题和记录
+## 更新目录
 
-在 [stories.js](stories.js) 中编辑公开内容。每份文档只归入一个课题。已有的 id 用在分享链接中，更新标题时保留 id。
+编辑 [stories.js](stories.js) 中的 topics 和 notes。按数组顺序从上往下展示课题，组内先列公开入口。时间线单独按记录日期排序。
 
-- 在 topics 添加课题。填写 id、title、stage、work、icon 和 color。work 记录实际做过的事，进展用「筹备中」「待验证」或「已复盘」。每个课题至少附一份文档。
-- 在 notes 添加文档。topic 对应课题 id，date 是 YYYY-MM-DD 格式的原记录日期。另填 id、tag、title、intro 和 paragraphs。每段一行，段首的 `## ` 会显示成小标题。只有整理时间可考时，在正文标明日期依据。
-- 课题数、文档数、各阶段课题数、最近记录时间和关联文档由页面计算。每次有新进展，更新课题的 stage 和 work，保留之前的记录。
-- scenes 存放相处指南。旧地址仍可用，例如 [一起做事](https://suantou007.github.io/entp/#scene-team) 和 [游戏创作复盘](https://suantou007.github.io/entp/#note-after)。
-
-## 发布前
-
-在仓库内打开 index.html 或运行 `python3 -m http.server 8090 --bind 127.0.0.1` 预览。检查同一课题的文档链接、日期和手机排版。按需要更新 index.html 中的资源版本号。
-
-本仓库和提交历史均公开。只放经审阅、允许公开的选编文稿和插图。逐项核对暂存文件后，推送 main 更新 GitHub Pages。
+- 每个条目保留原题和日期。飞书填写章节的 block ID，GitHub 填写文件名，可附原章节标题。先核对访问范围，只收录适合公开引用的链接。
+- 同一份文档的不同场景用 scenes 引用同一个条目。统计分开显示飞书章节数和 GitHub 文件数。目录不保存摘要、全文或转写。
+- 保留已使用的 id。旧手记链接会定位到目录中的原件入口。
+- 本地用浏览器打开 index.html 检查排序、权限筛选和链接。更新资源版本号，检查公开文件后推送 main。
