@@ -14,7 +14,7 @@ const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+symbols[k]
 const digits=i=>String(i).padStart(2,'0');
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const baseTitle=document.title, reader=$('reader'), tabs=$('tabs');
-let current=-1, noteIndex=-1, prev='', toast,focusTarget;
+let current=-1, toast;
 function mark(title){document.title=title?title+' · '+baseTitle:baseTitle}
 async function copy(url,button){
  try{await navigator.clipboard.writeText(url)}catch{prompt('复制这条链接',url);return}
@@ -22,8 +22,8 @@ async function copy(url,button){
  clearTimeout(toast);$('feedback').textContent='链接已复制';$('feedback').className='on';
  toast=setTimeout(()=>$('feedback').className='',2000)
 }
-$('share').onclick=()=>copy(location.href.split('#')[0]);
-$('share').setAttribute('aria-label','复制首页链接');
+$('share').onclick=()=>copy(location.href);
+$('share').setAttribute('aria-label','复制当前页链接');
 $('copyNote').onclick=()=>copy(location.href,$('copyNote'));
 const sceneUrl=i=>'#scene-'+scenes[i].id;
 function select(i,manual=false){
@@ -47,38 +47,91 @@ tabs.onkeydown=e=>{
  const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1,Home:-current,End:scenes.length-1-current}[e.key];
  if(k===undefined)return;e.preventDefault();select((current+k+scenes.length)%scenes.length,true);tabs.children[current].focus()
 };
-function read(i){
- const note=notes[i];noteIndex=i;mark(note.title);
- $('tag').textContent='手记 '+digits(i+1)+' / '+note.tag;
- $('story').innerHTML='<h2 id="storytitle">'+escapeText(note.title)+'</h2>'+note.paragraphs.map(p=>'<p>'+escapeText(p)+'</p>').join('');
- $('next').textContent='下一篇 · '+notes[(i+1)%notes.length].title+' →';
- if(!reader.open)reader.showModal();reader.scrollTop=0;$('close').focus({preventScroll:true});
+
+const byId=new Map(topics.map(t=>[t.id,t]));
+const documentsByDate=[...notes].sort((a,b)=>b.date.localeCompare(a.date));
+const groups=topics.map(t=>({...t,docs:documentsByDate.filter(d=>d.topic===t.id)}));
+const dateText=s=>s.replaceAll('-','.');
+const x=escapeText;
+const fileIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>';
+const paper=d=>'#note-'+d.id;
+const search=$('search'),stage=$('stage'),sort=$('sort');
+$('stats').innerHTML='<span><strong>'+groups.length+'</strong> 项课题</span><a href="#notes"><strong>'+notes.length+'</strong> 篇文档</a><span>最新记录 <time>'+dateText(documentsByDate[0].date)+'</time></span>';
+stage.add(new Option('全部进展',''));
+for(const label of new Set(topics.map(t=>t.stage)))stage.add(new Option(label+' · '+topics.filter(t=>t.stage===label).length+' 项',label));
+function badge(t){
+ return '<span class="status '+({筹备中:'planned',已复盘:'done',待验证:'testing'}[t.stage]||'')+'">'+x(t.stage)+'</span>';
 }
-function openNote(i,el){
- prev=location.hash;focusTarget=el;
- history.pushState({story:true},'','#note-'+notes[i].id);read(i);
+function folder(t){
+ return '<span class="folder '+t.color+'" aria-hidden="true"><svg viewBox="0 0 56 48"><path fill="var(--tab)" d="M3 39V9q0-4 4-4h14l5 6h21q4 0 4 4v24Z"/><path d="M8 11h32v26H8z" fill="#fffefb" transform="rotate(-7 24 24)"/><path fill="var(--face)" d="M3 16h49q2 0 1 4l-3 20q-.5 3-4 3H8q-3 0-3-3Z"/></svg>'+icon(t.icon)+'</span>';
 }
-notes.forEach((n,i)=>{
- const a=document.createElement('a');a.href='#note-'+n.id;a.className='row';
- a.innerHTML='<b>'+escapeText(n.tag)+'</b><div><h3>'+escapeText(n.title)+'</h3><p>'+escapeText(n.intro)+'</p></div>'+icon('open');
- a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();openNote(i,a)};$('list').append(a)
-});
-$('random').onclick=()=>openNote(Math.floor(Math.random()*notes.length),$('random'));
-$('next').onclick=()=>{const i=(noteIndex+1)%notes.length;history.replaceState(history.state,'','#note-'+notes[i].id);read(i)};
-function dismiss(){
- if(history.state?.story){history.back();return}
- history.replaceState(null,'',prev||'#notes');route(true)
+function topicRow(t){
+ return '<article class="topic">'+folder(t)+'<div class="about"><h3>'+x(t.title)+'</h3><p>'+x(t.work)+'</p></div><div class="progress">'+badge(t)+'<time datetime="'+t.docs[0].date+'">'+dateText(t.docs[0].date)+'</time></div><div class="files">'+t.docs.map(d=>'<a href="'+paper(d)+'">'+fileIcon+'<span>'+x(d.title)+'</span>'+icon('open')+'</a>').join('')+'</div></article>';
 }
-$('close').onclick=dismiss;
-reader.oncancel=e=>{e.preventDefault();dismiss()};
-reader.onclick=e=>{if(e.target===reader){const r=reader.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()}};
-function route(initial=false){
- const id=location.hash.slice(1), i=scenes.findIndex(s=>'scene-'+s.id===id), j=notes.findIndex(n=>'note-'+n.id===id);
- if(j>=0){read(j);return}
- const had=reader.open;
- if(had){reader.close();focusTarget?.focus({preventScroll:true})}
- mark(i>=0?scenes[i].name:'');
- if(i>=0){select(i);if(initial||!had)$('guide').scrollIntoView({behavior:'instant'})}
- else if(initial&&['notes','guide'].includes(id))$(id).scrollIntoView({behavior:'instant'})
+function docRow(d){
+ return '<a class="entry" href="'+paper(d)+'"><time>'+dateText(d.date)+'</time><b>'+x(d.tag)+'</b><div><h3>'+x(d.title)+'</h3><p>'+x(d.intro)+'</p></div>'+icon('open')+'</a>';
 }
-select(0);route(true);window.addEventListener('hashchange',()=>route());
+let allDocs=false;
+function render(){
+ const query=search.value.trim().toLowerCase(), dir=sort.value==='asc'?1:-1;
+ const matches=groups.filter(t=>!stage.value||stage.value===t.stage).map(t=>{
+  const hit=[t.title,t.work].join(' ').toLowerCase().includes(query);
+  return {...t,docs:t.docs.filter(d=>hit||[d.title,d.tag,d.date,d.intro,...d.paragraphs].join(' ').toLowerCase().includes(query))};
+ }).filter(t=>t.docs.length);
+ const ordered=(a,b)=>dir*a.date.localeCompare(b.date);
+ matches.sort((a,b)=>ordered(a.docs[0],b.docs[0]));
+ const docs=matches.flatMap(t=>t.docs).sort(ordered);
+ $('result').innerHTML=(query||stage.value)?'找到 '+matches.length+' 项课题，'+docs.length+' 篇文档 <button id="reset">清除筛选</button>':'';
+ if($('reset'))$('reset').onclick=()=>{search.value='';stage.value='';render();search.focus()};
+ const labels=allDocs?['记录日期','类型','文档标题']:['研究课题与做过的事','进展 / 最近记录','公开文档 · 点击阅读'];
+ $('list').innerHTML=docs.length?'<div class="labels '+(allDocs?'byDate':'')+'">'+labels.map(a=>'<span>'+a+'</span>').join('')+'</div>'+
+ (allDocs?docs.map(docRow):matches.map(topicRow)).join(''):'<p class="empty">没找到对应的记录。试试「八卦」或「问卷」。</p>';
+}
+search.oninput=stage.onchange=sort.onchange=render;
+function read(d){
+ const group=byId.get(d.topic);
+ mark(d.title);
+ $('back').href=allDocs?'#notes':'#top';
+ $('back').textContent=allDocs?'← 全部文档':'← 课题目录';
+ $('story').innerHTML='<div class="byline">'+x(group.title)+'</div><h1 id="storytitle" tabindex="-1">'+x(d.title)+'</h1><div class="meta">'+x(d.tag)+'　·　原记录 <time>'+dateText(d.date)+'</time></div>'+
+ d.paragraphs.map(p=>p.startsWith('## ')?'<h2>'+x(p.slice(3))+'</h2>':'<p>'+x(p)+'</p>').join('');
+ const siblings=documentsByDate.filter(n=>n.topic===d.topic&&d.id!==n.id);
+ $('related').innerHTML='<h2>'+(siblings.length?'同一课题下的文档':'继续阅读')+'</h2>'+
+ (siblings.length?siblings:documentsByDate.filter(n=>n.id!==d.id).slice(0,2)).map(n=>'<a href="'+paper(n)+'">'+x(n.title)+icon('right')+'</a>').join('')+'<a class="all" href="#notes">查看全部文档 '+icon('right')+'</a>';
+ $('save').onclick=()=>{
+  const md=['# '+d.title,group.title+' · '+d.tag+' · 原记录 '+d.date,...d.paragraphs].join('\n\n');
+  const a=document.createElement('a');a.download=d.date+'-'+d.title+'.md';
+  a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ };
+}
+let oldView=null;
+const positions={};
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function route(){
+ const hash=location.hash;
+ const d=notes.find(n=>hash===paper(n));
+ const scene=scenes.findIndex(s=>hash==='#scene-'+s.id);
+ const guide=hash==='#guide'||scene>=0;
+ const view=d?'doc':guide?'guide':hash==='#notes'?'notes':'home';
+ if(oldView)positions[oldView]=scrollY;
+ reader.hidden=!d;
+ $('guide').hidden=!guide;
+ $('library').hidden=!!d||guide;
+ $('home').hidden=view!=='home';
+ if(!d&&!guide)allDocs=view==='notes';
+ const active=guide?'#guide':d||allDocs?'#notes':'#top';
+ document.querySelectorAll('nav a').forEach(a=>a.hash===active?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(d)read(d);
+ else if(guide){select(scene<0?0:scene);mark(scene<0?'相处指南':scenes[scene].name)}
+ else{
+  $('listTitle').textContent=allDocs?'全部文档':'课题目录';
+  mark(allDocs?'全部文档':'');render();
+ }
+ window.scrollTo({top:oldView==='doc'&&!d?positions[view]||0:0,behavior:'instant'});
+ if(d)$('storytitle').focus({preventScroll:true});
+ oldView=view;
+}
+$('up').onclick=e=>{e.preventDefault();window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!reader.hidden)location.hash=$('back').hash});
+route();
